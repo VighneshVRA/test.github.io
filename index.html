@@ -2,76 +2,563 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title> Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vighnesh V R · Software Development Engineer</title>
+  <meta name="description" content="Vighnesh V R, Software Development Engineer at ConnectSecure, Bangalore. Builds multi-tenant security and compliance platforms in Rust and Python." />
+  <meta name="author" content="Vighnesh V R" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vighnesh V R · Software Development Engineer" />
+  <meta property="og:description" content="Building multi-tenant security and compliance platforms in Rust and Python." />
+  <meta property="og:url" content="https://vighneshvra.github.io/test.github.io/" />
+  <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4532a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EVR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --ink: #1b1d21;
+      --muted: #5c6370;
+      --line: #e3e1db;
+      --accent: #b4532a;
+      --accent-soft: #f6e7df;
+      --chip: #efede8;
+      --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 4px 16px rgba(20, 20, 20, 0.05);
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --surface: #1a1d21;
+        --ink: #e8e6e1;
+        --muted: #a0a6b0;
+        --line: #2b2f35;
+        --accent: #e58a5f;
+        --accent-soft: #33241d;
+        --chip: #24282d;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      color: #333;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background-color: #4f6d7a;
-      color: white;
-      padding: 2rem;
-      text-align: center;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 1rem;
-      background: white;
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(160%) blur(10px);
+      -webkit-backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 56px;
+    }
+    .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+    .brand:hover { text-decoration: none; }
+    .nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav ul::-webkit-scrollbar { display: none; }
+    .nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 64px; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin: 0 0 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+    }
+    .hero .lede {
+      font-size: clamp(17px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+    .hero .lede strong { color: var(--ink); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
       border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s, transform 0.15s;
     }
-    h1, h2 {
-      margin-top: 0;
+    .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #1a1205; } }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 32px;
     }
-    .project {
-      margin-bottom: 1.5rem;
+    .section-head .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .section-head h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0; }
+
+    .about p { max-width: 720px; margin: 0 0 16px; color: var(--muted); font-size: 17px; }
+    .about p strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Experience ---------- */
+    .org { margin-bottom: 40px; }
+    .org:last-child { margin-bottom: 0; }
+    .org-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 16px;
     }
+    .org-head h3 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+    .org-head .loc { font-size: 14px; color: var(--muted); }
+    .roles { border-left: 2px solid var(--line); margin-left: 6px; padding-left: 24px; }
+    .role { position: relative; padding-bottom: 28px; }
+    .role:last-child { padding-bottom: 0; }
+    .role::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+    .role.current::before { background: var(--accent); }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 16px;
+    }
+    .role-head h4 { font-size: 17px; font-weight: 600; margin: 0; }
+    .when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .role .sub { font-size: 15px; color: var(--muted); margin: 2px 0 0; font-style: italic; }
+    .role ul { margin: 12px 0 14px; padding-left: 18px; }
+    .role li { margin-bottom: 8px; color: var(--ink); }
+    .role li::marker { color: var(--accent); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+    .tags li {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ---------- Projects ---------- */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateY(-2px); }
+    .card h3 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .card .badge {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .card p { color: var(--muted); font-size: 15px; margin: 6px 0 16px; flex: 1; }
+    .card .tags { margin-bottom: 16px; }
+    .card .link { font-size: 14px; font-weight: 600; }
+
+    .more { margin-top: 28px; }
+    .more h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+    .more ul { list-style: none; margin: 0; padding: 0; }
+    .more li {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 15px;
+    }
+    .more li:last-child { border-bottom: 0; }
+    .more .stack { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; gap: 20px; }
+    .skill-row { display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; align-items: start; }
+    @media (max-width: 640px) { .skill-row { grid-template-columns: 1fr; } }
+    .skill-row h3 { font-size: 15px; margin: 2px 0 0; font-weight: 600; }
+    .skill-row .tags li { font-size: 13px; padding: 4px 10px; color: var(--ink); }
+
+    /* ---------- Education ---------- */
+    .edu { display: grid; gap: 16px; }
+    .edu-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .edu-item .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 16px;
+    }
+    .edu-item h3 { font-size: 17px; margin: 0; }
+    .edu-item p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .edu-item .award { color: var(--ink); }
+
+    /* ---------- Contact ---------- */
+    .contact p { color: var(--muted); font-size: 17px; max-width: 600px; margin: 0 0 24px; }
+
     footer {
-      text-align: center;
-      margin-top: 2rem;
-      color: #888;
-      font-size: 0.9rem;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      font-size: 14px;
+      color: var(--muted);
     }
-    a {
-      color: #4f6d7a;
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav ul { gap: 16px; }
+      .hero { padding: 56px 0 44px; }
+      section { padding: 44px 0; }
+      .roles { padding-left: 20px; }
+      .role::before { left: -28px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1> Name</h1>
-    <p>Web Developer | Designer | Tech Enthusiast</p>
-  </header>
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <p>I’m a passionate developer who loves building beautiful and functional websites.</p>
-    </section>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="project">
-        <h3>Project One</h3>
-        <p>Short description. <a href="#">Live Demo</a> | <a href="#">Source Code</a></p>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top">Vighnesh V R</a>
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Software Development Engineer · Bangalore, India</p>
+        <h1>Hi, I'm Vighnesh.<br />I build secure, multi-tenant backends.</h1>
+        <p class="lede">
+          I'm a software engineer at <strong>ConnectSecure</strong>, working mostly in <strong>Rust</strong> and <strong>Python</strong>
+          on Microsoft 365 compliance, auto-remediation and vulnerability management that run across thousands of tenants.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:vighneshvr2002@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/vighnesh-v-r-90a296263/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/VighneshVRA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">01</span><h2 id="about-title">About</h2></div>
+        <p>
+          I joined ConnectSecure as an intern in January 2025 and moved into a full-time
+          <strong>Software Development Engineer</strong> role in June 2025. Most of my work is backend and
+          distributed-systems engineering: API gateways in <strong>Rust/Axum</strong>, async job orchestration over
+          <strong>RabbitMQ and Redis</strong>, tenant isolation with <strong>PostgreSQL Row-Level Security</strong>, and edge APIs on
+          <strong>Cloudflare Workers</strong>.
+        </p>
+        <p>
+          I graduated with a B.Tech in Computer Science from <strong>PES University</strong> in 2025. Before that I interned at
+          <strong>Hindustan Aeronautics Limited (HAL)</strong>, working on multicore processor optimization for safety-critical systems.
+        </p>
       </div>
     </section>
 
-    <section>
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
+    <!-- ===== Experience ===== -->
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">02</span><h2 id="exp-title">Experience</h2></div>
+
+        <div class="org">
+          <div class="org-head">
+            <h3>ConnectSecure</h3>
+            <span class="loc">Bangalore, India</span>
+          </div>
+          <div class="roles">
+            <article class="role current">
+              <div class="role-head">
+                <h4>Software Development Engineer</h4>
+                <span class="when">Jun 2025 – Present</span>
+              </div>
+              <ul>
+                <li>Architected a distributed <strong>Microsoft 365 security compliance and auto-remediation platform</strong>: a Rust/Axum API gateway, an async Python job dispatcher and a PowerShell scan-execution fleet that audit MFA, Conditional Access and Secure Score against CIS/NIST baselines across thousands of tenants.</li>
+                <li>Engineered multi-hour job orchestration over RabbitMQ and Redis with an early-ack, background-thread pattern, certificate auth with rotation, and break-glass account protection for safe Conditional Access auto-remediation.</li>
+                <li>Built a Cloudflare Workers + D1 edge API (Hono/TypeScript) with per-tenant sharded schemas and JWT/OIDC tenant isolation, feeding compliance results into an Apache Superset analytics dashboard.</li>
+                <li>Contributed to a Rust/Python <strong>vulnerability-management pipeline</strong> that matches software against NVD, MSRC and CISA CVE feeds via gRPC, combining CVSS severity with EPSS exploit-probability scoring across 50+ database views.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Rust</li><li>Axum</li><li>Python</li><li>PowerShell</li><li>RabbitMQ</li><li>Redis</li><li>Cloudflare Workers</li><li>TypeScript</li><li>gRPC</li>
+              </ul>
+            </article>
+
+            <article class="role">
+              <div class="role-head">
+                <h4>Software Development Intern</h4>
+                <span class="when">Jan 2025 – Jun 2025</span>
+              </div>
+              <ul>
+                <li>Designed and implemented a multi-tenant <strong>Asset Documentation and CMDB module</strong> in Rust (Axum + PostgreSQL) with document attachments, QR/EAN-13 barcode asset tagging with Zebra (ZPL) label printing, and bulk CSV import/export with validation and deduplication for 10K+ row inventories.</li>
+                <li>Built presigned-URL secure file storage on Cloudflare R2 (S3-compatible, AWS SDK) and an event-driven audit trail over RabbitMQ/NATS for compliance-grade tracking of document, label and inventory-import operations.</li>
+                <li>Enforced multi-tenant data isolation with PostgreSQL Row-Level Security and JWT-derived request context, supporting both multi-pod SaaS and on-premise deployments.</li>
+                <li>Designed an HR automation platform on the Microsoft Graph API for employee data retrieval, benefits access, meeting scheduling and automated letter processing.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Rust</li><li>Axum</li><li>PostgreSQL</li><li>Cloudflare R2</li><li>NATS</li><li>RabbitMQ</li><li>Microsoft Graph</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="org">
+          <div class="org-head">
+            <h3>Hindustan Aeronautics Limited (HAL), MCSRDC</h3>
+            <span class="loc">Bangalore, India</span>
+          </div>
+          <div class="roles">
+            <article class="role">
+              <div class="role-head">
+                <h4>Intern</h4>
+                <span class="when">Jul 2024 – Aug 2024</span>
+              </div>
+              <p class="sub">Multicore Processor Optimization for Safety-Critical Systems</p>
+              <ul>
+                <li>Analyzed multicore synchronization, communication and load balancing for reliable aerospace systems.</li>
+                <li>Built real-time Python tools to monitor core activity and memory usage, used to optimize resource allocation.</li>
+                <li>Investigated Dynamic Voltage and Frequency Scaling (DVFS) to improve energy efficiency and system longevity.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li><li>Multicore systems</li><li>DVFS</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" aria-labelledby="proj-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">03</span><h2 id="proj-title">Projects</h2></div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Distributed Load Testing System</h3>
+            <p>Kafka-coordinated driver nodes that load-test web servers at high concurrency. A Flask orchestrator starts a test in one of two modes (Avalanche or Tsunami), fans it out to the drivers over Kafka and collects the metrics they report back.</p>
+            <ul class="tags"><li>Python</li><li>Kafka</li><li>Flask</li></ul>
+            <a class="link" href="https://github.com/VighneshVRA/Distributed_load_testing_sysetem" target="_blank" rel="noopener">View source →</a>
+          </article>
+
+          <article class="card">
+            <h3>CryptoStream</h3>
+            <p>Real-time analytics on live Coinbase Pro market data. The feed streams through Kafka into Apache Spark for both streaming and batch analysis, with results stored in SQLite.</p>
+            <ul class="tags"><li>Python</li><li>Apache Spark</li><li>Kafka</li><li>SQLite</li></ul>
+            <a class="link" href="https://github.com/VighneshVRA/CryptoStream-Real-time-Cryptocurrency-Data-Analysis-" target="_blank" rel="noopener">View source →</a>
+          </article>
+
+          <article class="card">
+            <h3>1M Go WebSockets</h3>
+            <p>Experiments in scaling a Go WebSocket server toward a million concurrent connections: raising OS file-descriptor limits, profiling with pprof, and a matching client to open the connections.</p>
+            <ul class="tags"><li>Go</li><li>WebSockets</li><li>pprof</li></ul>
+            <a class="link" href="https://github.com/VighneshVRA/1m-go-websockets" target="_blank" rel="noopener">View source →</a>
+          </article>
+
+          <article class="card">
+            <span class="badge">Team project</span>
+            <h3>Cloud-Native E-Commerce</h3>
+            <p>A microservice storefront with a React/Next.js frontend and separate user, product, cart and payment services, each containerized with Docker and deployed on Kubernetes.</p>
+            <ul class="tags"><li>JavaScript</li><li>Next.js</li><li>Docker</li><li>Kubernetes</li></ul>
+            <a class="link" href="https://github.com/VighneshVRA/622_710_713_727_CC_Proj_P1" target="_blank" rel="noopener">View source →</a>
+          </article>
+        </div>
+
+        <div class="more">
+          <h3>More on GitHub</h3>
+          <ul>
+            <li><a href="https://github.com/VighneshVRA/Flood-Relief-Management-System" target="_blank" rel="noopener">Flood Relief Management System</a><span class="stack">Java · SQL</span></li>
+            <li><a href="https://github.com/VighneshVRA/Laptop-service-center-management-system" target="_blank" rel="noopener">Laptop Service Center Management System</a><span class="stack">PHP · JavaScript</span></li>
+            <li><a href="https://github.com/VighneshVRA/Blockchain-based-Tic-Tac-Toe-Game" target="_blank" rel="noopener">Blockchain-based Tic-Tac-Toe</a><span class="stack">Solidity · JavaScript</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">04</span><h2 id="skills-title">Skills</h2></div>
+        <div class="skills">
+          <div class="skill-row">
+            <h3>Languages</h3>
+            <ul class="tags"><li>Rust</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Backend &amp; messaging</h3>
+            <ul class="tags"><li>Axum</li><li>Tokio</li><li>gRPC</li><li>RabbitMQ</li><li>Redis</li><li>NATS</li><li>Kafka</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Data &amp; storage</h3>
+            <ul class="tags"><li>PostgreSQL (RLS)</li><li>Apache Spark</li><li>AWS S3 / Cloudflare R2</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Cloud &amp; DevOps</h3>
+            <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Cloudflare Workers (Hono)</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Frontend</h3>
+            <ul class="tags"><li>Angular</li><li>React</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Identity &amp; APIs</h3>
+            <ul class="tags"><li>Microsoft Graph API</li><li>JWT / OAuth2</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Concepts</h3>
+            <ul class="tags"><li>Distributed systems</li><li>Multi-tenant SaaS architecture</li><li>Data structures &amp; algorithms</li><li>Operating systems</li><li>Computer networks</li><li>DBMS</li><li>OOP</li><li>Big data</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" aria-labelledby="edu-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">05</span><h2 id="edu-title">Education</h2></div>
+        <div class="edu">
+          <div class="edu-item">
+            <div class="top">
+              <h3>PES University, Bangalore</h3>
+              <span class="when">Dec 2021 – May 2025</span>
+            </div>
+            <p>B.Tech in Computer Science · CGPA 7.83</p>
+            <p class="award">DAC Scholarship, awarded twice for an SGPA above 8</p>
+          </div>
+          <div class="edu-item">
+            <div class="top">
+              <h3>PRN Amrathabharathi PU College, Udupi</h3>
+              <span class="when">Jun 2019 – Oct 2021</span>
+            </div>
+            <p>State Board, PCMC · 100%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head"><span class="num">06</span><h2 id="contact-title">Contact</h2></div>
+        <p>Happy to talk about backend engineering, distributed systems or security platforms. Email is the quickest way to reach me, and I'm also on LinkedIn.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:vighneshvr2002@gmail.com">vighneshvr2002@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/vighnesh-v-r-90a296263/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/VighneshVRA" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
+
   <footer>
-    &copy; 2025 Your Name. All rights reserved.
+    <div class="wrap">
+      <span>&copy; 2026 Vighnesh V R</span>
+      <span>Bangalore, India</span>
+    </div>
   </footer>
+
 </body>
 </html>
